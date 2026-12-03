@@ -18,3 +18,5 @@ const getSquareCenter = (squareNumb) => {
     y: yIndex * 10 + 5,
   };
 };
+
+const Board = () => {};
