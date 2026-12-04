@@ -1,0 +1,80 @@
+.setupContainer {
+  background-color: #1e2029;
+  color: #f8f9fa;
+  padding: 40px 32px;
+  border-radius: 16px;
+  border: 2px solid #2b2d42;
+  width: min(90vw, 420px);
+  margin: 60px auto;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.title {
+  margin: 0;
+  font-size: 2rem;
+  color: #f8f9fa;
+}
+
+.subtitle {
+  margin: -12px 0 0 0;
+  color: #adb5bd;
+  font-size: 1rem;
+}
+
+.optionsGrid {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.optionBtn {
+  flex: 1;
+  padding: 16px 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: #14161d;
+  color: #adb5bd;
+  border: 2px solid #2b2d42;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.optionBtn:hover {
+  border-color: #2a9d8f;
+  color: white;
+}
+
+/* Stil som legges på knappen som er valgt akkurat nå */
+.selectedBtn {
+  background-color: rgba(42, 157, 143, 0.15);
+  border-color: #2a9d8f;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.startBtn {
+  padding: 16px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  background-color: #2a9d8f;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
+}
+
+.startBtn:hover {
+  background-color: #21867a;
+}
+
+.startBtn:active {
+  transform: scale(0.98);
+}
