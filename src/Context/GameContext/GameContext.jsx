@@ -102,4 +102,12 @@ export const GameProvider = ({ children }) => {
   return <GameContext.Provider value={{ gameState, players, currentTurn, diceValue, isMoving, winner, message, startGame, rollDice, resetGame }}>{children}</GameContext.Provider>;
 };
 
-export const useGame = () => useContext(GameContext);
+export function useGame() {
+  const context = useContext(GameContext);
+
+  if (context === undefined) {
+    throw new error("useGame must be used in a GameProvider");
+  }
+
+  return context;
+}
