@@ -2,7 +2,9 @@ import "./App.css";
 import Board from "./Components/Board/Board";
 import Controls from "./Components/Controls/Controls";
 import SetupScreen from "./Components/SetupScreen/SetupScreen";
+import ThemeToggle from "./Components/ThemeToggle/ThemeToggle";
 import { GameProvider, useGame } from "./Context/GameContext/GameContext";
+import { ThemeProvider } from "./Context/ThemeContext/ThemeContext";
 
 const GameContent = () => {
   const { gameState } = useGame();
@@ -18,7 +20,7 @@ const GameContent = () => {
         justifyContent: "center",
         alignItems: "center",
         gap: "30px",
-        padding: "20px",
+        padding: "20px 20px 80px 20px",
       }}
     >
       <Board />
@@ -30,9 +32,12 @@ const GameContent = () => {
 function App() {
   return (
     <div>
-      <GameProvider>
-        <GameContent />
-      </GameProvider>
+      <ThemeProvider>
+        <GameProvider>
+          <GameContent />
+          <ThemeToggle />
+        </GameProvider>
+      </ThemeProvider>
     </div>
   );
 }

@@ -1,24 +1,5 @@
 :root {
-  /* Dark Mode (Standard) */
-  --bg-page: #121318;
-  --bg-card: #1e2029;
-  --bg-panel: #14161d;
-  --text-main: #f8f9fa;
-  --text-muted: #adb5bd;
-  --border-color: #2b2d42;
-
-  /* Brett- og terningfarger i Dark Mode */
-  --square-light: #2b2d42;
-  --square-dark: #1e2029;
-  --square-text: #adb5bd;
-  --dice-bg: #f8f9fa;
-  --dice-text: #1e2029;
-  --accent: #2a9d8f;
-  --accent-hover: #21867a;
-}
-
-[data-theme="light"] {
-  /* Light Mode */
+  /* Light Mode (Standard) */
   --bg-page: #f0f2f5;
   --bg-card: #ffffff;
   --bg-panel: #f8f9fa;
@@ -36,8 +17,32 @@
   --accent-hover: #21867a;
 }
 
+.dark {
+  /* Dark Mode (aktiveres når <html class="dark"> legges til) */
+  --bg-page: #121318;
+  --bg-card: #1e2029;
+  --bg-panel: #14161d;
+  --text-main: #f8f9fa;
+  --text-muted: #adb5bd;
+  --border-color: #2b2d42;
+
+  /* Brett- og terningfarger i Dark Mode */
+  --square-light: #2b2d42;
+  --square-dark: #1e2029;
+  --square-text: #adb5bd;
+  --dice-bg: #f8f9fa;
+  --dice-text: #1e2029;
+  --accent: #2a9d8f;
+  --accent-hover: #21867a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
+  min-height: 100vh;
   background-color: var(--bg-page);
   color: var(--text-main);
   font-family:
@@ -47,4 +52,8 @@ body {
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
+}
+
+#root {
+  width: 100%;
 }

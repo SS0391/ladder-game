@@ -1,23 +1,30 @@
-import { children, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect } from "react";
+import { useLocalStorage } from "../../Hooks/localStorage.js";
 
-const ThemeContext = createContext();
+const ThemeContext = createContext(undefined); // set as undefined to make it easier to catch error
 
-export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("gameTheme") || "dark";
-  });
+export function ThemeProvider({ children }) {
+  const [theme, setTheme] = useLocalStorage("theme", "light");
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("gameTheme", theme);
+    const root = window.document.documentElement;
+    root.removeAttribute("class");
+    root.classList.add(theme);
   }, [theme]);
 
-  // function to change between dark and light mode
   const toggleTheme = () => {
-    setTheme((prevTheme) => (prevTheme === "dark" ? "light" : "dark"));
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
   };
 
-  return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
-};
+  return <ThemeContext value={{ theme, toggleTheme }}>{children}</ThemeContext>;
+}
 
-export const useTheme = () => useContext(ThemeContext);
+export function useTheme() {
+  const context = useContext(ThemeContext);
+
+  if (context === undefined) {
+    throw new Error("useTheme must be inside a ThemeProvider");
+  }
+
+  return context;
+}
