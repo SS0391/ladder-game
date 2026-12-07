@@ -16,8 +16,8 @@ const Controls = () => {
       <div className={Styles.diceSection}>
         <div className={Styles.diceBox}>{diceValue ? diceValue : "?"}</div>
         {gameState === "finished" ? (
-          <button className={Styles.rollBtn} onClick={handleTestRoll}>
-            Roll the dice
+          <button className={Styles.rollBtn} onClick={rollDice} disabled={isMoving} style={{ opacity: isMoving ? 0.6 : 1 }}>
+            {isMoving ? "Moving" : "Trill terningen"}
           </button>
         ) : (
           <button className={Styles.rollBtn} onClick={rollDice} disabled={isMoving} style={{ opacity: isMoving ? 0.6 : 1 }}>

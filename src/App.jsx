@@ -3,6 +3,7 @@ import Board from "./Components/Board/Board";
 import Controls from "./Components/Controls/Controls";
 import SetupScreen from "./Components/SetupScreen/SetupScreen";
 import ThemeToggle from "./Components/ThemeToggle/ThemeToggle";
+import WinnerModal from "./Components/WinnerModal/WinnerModal";
 import { GameProvider, useGame } from "./Context/GameContext/GameContext";
 import { ThemeProvider } from "./Context/ThemeContext/ThemeContext";
 
@@ -25,6 +26,7 @@ const GameContent = () => {
     >
       <Board />
       <Controls />
+      {gameState === "finished" && <WinnerModal />}
     </div>
   );
 };
