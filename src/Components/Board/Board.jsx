@@ -1,5 +1,5 @@
 import Styles from "./Board.module.css";
-import { useGame, JUMPS } from "../../Context/GameContext/GameContext.jsx";
+import { useGame } from "../../Context/GameContext/GameContext.jsx";
 
 // Setup of the board --
 // Setup to find x and y
@@ -21,7 +21,7 @@ const getSquareCenter = (squareNumb) => {
 
 const Board = () => {
   // Finds players from the GameContext
-  const { players } = useGame();
+  const { players, jumps } = useGame();
 
   const renderSquares = () => {
     const squares = [];
@@ -55,7 +55,7 @@ const Board = () => {
       <div className={Styles.boardGrid}>{renderSquares()}</div>
 
       <svg className={Styles.boardOverlay} viewBox="0 0 100 100">
-        {Object.entries(JUMPS).map(([startStr, end]) => {
+        {Object.entries(jumps).map(([startStr, end]) => {
           const start = Number(startStr);
           const isLadder = end > start;
           const p1 = getSquareCenter(start);

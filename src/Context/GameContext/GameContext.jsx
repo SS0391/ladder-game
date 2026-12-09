@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-
+import { useLocalStorage } from "../../Hooks/localStorage.js";
 // Setup of ladders and snake -- might changed to something else -- want to make the board random from game to game
 // export const JUMPS = {
 //   4: 14, // stige
@@ -19,7 +19,7 @@ const generateRandomBoards = (ladderCount = 5, snakeCount = 5) => {
   const usedSquares = new Set([1, 100]);
   // function to give players random maps from game to game
   const getRandomFreeSquare = (min, max) => {
-    let usedSquare;
+    let square;
     do {
       square = Math.floor(Math.random() * (max - min + 1)) + min;
     } while (usedSquares.has(square));
@@ -54,10 +54,22 @@ export const GameProvider = ({ children }) => {
   const [message, setMessage] = useState(""); // msg next up
   const [jumps, setJumps] = useState({});
 
+  // Rules popup
+
+  const [hasSeenRules, setHasSeenRules] = useLocalStorage("hasSeenRules", false);
+  const [isRulesOpen, setIsRulesOpen] = useState(!hasSeenRules);
+
+  const openRules = () => setIsRulesOpen(true);
+  const closeRules = () => {
+    setHasSeenRules(true);
+    setIsRulesOpen(false);
+  };
+
   // Setup of players
 
   // create an playerobject and depends on how many players is choosed
   const startGame = (playerCount) => {
+    setJumps(generateRandomBoards(5, 5));
     // Array.from makes an new list
     const newPlayers = Array.from({ length: playerCount }, (_, index) => ({
       id: index + 1,
@@ -94,11 +106,11 @@ export const GameProvider = ({ children }) => {
       setWinner(activePlayer);
       setGameState("finished");
       setIsMoving(false);
-      setMessage(`${activePlayer} har vunnet spillet!`);
+      setMessage(`${activePlayer.name} har vunnet spillet!`);
       return;
     }
     // check if player ends up on a ladder or a snake
-    const jumpDestination = JUMPS[activePlayer.position];
+    const jumpDestination = jumps[activePlayer.position];
     if (jumpDestination) {
       const isLadder = jumpDestination > activePlayer.position;
       setMessage(isLadder ? `${activePlayer.name} klatrer opp til ${jumpDestination}!` : `aiai ${activePlayer.name} tråkket på en slange og faller ned til ${jumpDestination}!`);
@@ -118,7 +130,7 @@ export const GameProvider = ({ children }) => {
     }, 500);
 
     return () => clearTimeout(nextTurnTimer);
-  }, [players, currentTurn, gameState, isMoving]);
+  }, [players, currentTurn, gameState, isMoving, jumps]);
   // restarts the game / page
   const resetGame = () => {
     setGameState("setup");
@@ -127,14 +139,14 @@ export const GameProvider = ({ children }) => {
     setDiceValue(null);
   };
   // Make values and functions availeble for all components in the project
-  return <GameContext.Provider value={{ gameState, players, currentTurn, diceValue, isMoving, winner, message, startGame, rollDice, resetGame }}>{children}</GameContext.Provider>;
+  return <GameContext.Provider value={{ gameState, players, currentTurn, diceValue, isMoving, winner, message, jumps, isRulesOpen, openRules, closeRules, startGame, rollDice, resetGame }}>{children}</GameContext.Provider>;
 };
 
 export function useGame() {
   const context = useContext(GameContext);
 
   if (context === undefined) {
-    throw new error("useGame must be used in a GameProvider");
+    throw new Error("useGame must be used in a GameProvider");
   }
 
   return context;
