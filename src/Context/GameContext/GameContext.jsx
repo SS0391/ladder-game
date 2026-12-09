@@ -1,18 +1,45 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 // Setup of ladders and snake -- might changed to something else -- want to make the board random from game to game
-export const JUMPS = {
-  4: 14, // stige
-  9: 31, // stige
-  11: 50, // mellom lang stige
-  28: 81, // lang stige
-  17: 7, // slange
-  19: 3, // Slange
-  54: 34, // slange
-  98: 13, // slange rett før mål
-};
+// export const JUMPS = {
+//   4: 14, // stige
+//   9: 31, // stige
+//   11: 50, // mellom lang stige
+//   28: 81, // lang stige
+//   17: 7, // slange
+//   19: 3, // Slange
+//   54: 34, // slange
+//   98: 13, // slange rett før mål
+// }; slettes snart
 
 const PLAYER_COLORS = ["#e63946", "#1d3557", "#2a9d8f", "#f4a261"]; // Colors on the different players
+
+const generateRandomBoards = (ladderCount = 5, snakeCount = 5) => {
+  const newBoards = {};
+  const usedSquares = new Set([1, 100]);
+  // function to give players random maps from game to game
+  const getRandomFreeSquare = (min, max) => {
+    let usedSquare;
+    do {
+      square = Math.floor(Math.random() * (max - min + 1)) + min;
+    } while (usedSquares.has(square));
+    usedSquares.add(square);
+    return square;
+  };
+  // create the ladders
+  for (let i = 0; i < ladderCount; i++) {
+    const start = getRandomFreeSquare(2, 85);
+    const end = getRandomFreeSquare(start + 5, 98);
+    newBoards[start] = end;
+  }
+  // create the snakes
+  for (let i = 0; i < snakeCount; i++) {
+    const start = getRandomFreeSquare(15, 99);
+    const end = getRandomFreeSquare(2, start - 5);
+    newBoards[start] = end;
+  }
+  return newBoards;
+};
 
 // the brain of the game --
 const GameContext = createContext();
@@ -25,6 +52,7 @@ export const GameProvider = ({ children }) => {
   const [isMoving, setIsMoving] = useState(false); // set as false so the player only moves when it is that specific players turn
   const [winner, setWinner] = useState(false); // save who wins
   const [message, setMessage] = useState(""); // msg next up
+  const [jumps, setJumps] = useState({});
 
   // Setup of players
 
