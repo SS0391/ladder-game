@@ -14,7 +14,7 @@ const SetupScreen = () => {
 
       <div className={Styles.optionGrid}>
         {playerOption.map((count) => (
-          <button key={count} onClick={() => setSelectedCount(count)} className={`${Styles.optionBtn} ${selectedCount === count ? Styles.selecetedBtn : ""}`}>
+          <button key={count} onClick={() => setSelectedCount(count)} className={`${Styles.optionBtn} ${selectedCount === count ? Styles.selectedBtn : ""}`}>
             {count} Spillere
           </button>
         ))}
