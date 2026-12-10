@@ -1,7 +1,9 @@
 import Styles from "./RulesModal.module.css";
+import { useGame } from "../../Context/GameContext/GameContext.jsx";
 
-const RulesModal = ({ isOpen, onClose }) => {
-  if (!isOpen) return null;
+const RulesModal = () => {
+  const { isRulesOpen, closeRules } = useGame();
+  if (!isRulesOpen) return null;
 
   return (
     <div className={Styles.overlay}>
@@ -24,7 +26,7 @@ const RulesModal = ({ isOpen, onClose }) => {
             <strong>Tilfeldige brett</strong>Nytt spill gir et nytt brett med forskjellige plasser hvor stigene og slangene er
           </li>
         </ul>
-        <button className={Styles.closeBtn} onClick={onClose}>
+        <button className={Styles.closeBtn} onClick={closeRules}>
           Forstått!
         </button>
       </div>
