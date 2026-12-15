@@ -35,7 +35,7 @@ const Board = () => {
         const isAlternateColor = (row + col) % 2 === 0;
 
         squares.push(
-          <div key={squareNumb} className={`${Styles.square} ${isAlternateColor ? "Styles.squareLight" : "Styles.squareDark"} `}>
+          <div key={squareNumb} className={`${Styles.square} ${isAlternateColor ? Styles.squareLight : Styles.squareDark} `}>
             <span className={Styles.squareNumb}>{squareNumb}</span>
 
             <div className={Styles.tokensContainer}>

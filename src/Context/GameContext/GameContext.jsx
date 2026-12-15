@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { useLocalStorage } from "../../Hooks/localStorage.js";
-import { handleDiceRoll } from "../../utils/diceActions.jsx";
+import { handleDiceRoll } from "../../utils/diceActions.js";
 import { generateRandomBoards, newPlayers } from "../../utils/boardHelpers.js";
 import { useGameJudge } from "../../utils/useGameJudge.js";
 // the brain of the game --
