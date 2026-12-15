@@ -161,7 +161,7 @@ export const GameProvider = ({ children }) => {
     setDiceValue(null);
   };
   // Make values and functions availeble for all components in the project
-  return <GameContext.Provider value={{ gameState, players, currentTurn, diceValue, isMoving, winner, message, jumps, isRulesOpen, openRules, closeRules, startGame, rollDice, resetGame }}>{children}</GameContext.Provider>;
+  return <GameContext.Provider value={{ gameState, players, currentTurn, diceValue, isMoving, winner, message, jumps, isRulesOpen, openRules, closeRules, startGame, rollDice, resetGame, isRolling }}>{children}</GameContext.Provider>;
 };
 
 export function useGame() {
