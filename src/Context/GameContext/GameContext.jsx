@@ -1,45 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { useLocalStorage } from "../../Hooks/localStorage.js";
-// Setup of ladders and snake -- might changed to something else -- want to make the board random from game to game
-// export const JUMPS = {
-//   4: 14, // stige
-//   9: 31, // stige
-//   11: 50, // mellom lang stige
-//   28: 81, // lang stige
-//   17: 7, // slange
-//   19: 3, // Slange
-//   54: 34, // slange
-//   98: 13, // slange rett før mål
-// }; slettes snart
-
-const PLAYER_COLORS = ["#e63946", "#1d3557", "#2a9d8f", "#f4a261"]; // Colors on the different players
-
-const generateRandomBoards = (ladderCount = 5, snakeCount = 5) => {
-  const newBoards = {};
-  const usedSquares = new Set([1, 100]);
-  // function to give players random maps from game to game
-  const getRandomFreeSquare = (min, max) => {
-    let square;
-    do {
-      square = Math.floor(Math.random() * (max - min + 1)) + min;
-    } while (usedSquares.has(square));
-    usedSquares.add(square);
-    return square;
-  };
-  // create the ladders
-  for (let i = 0; i < ladderCount; i++) {
-    const start = getRandomFreeSquare(2, 85);
-    const end = getRandomFreeSquare(start + 5, 98);
-    newBoards[start] = end;
-  }
-  // create the snakes
-  for (let i = 0; i < snakeCount; i++) {
-    const start = getRandomFreeSquare(15, 99);
-    const end = getRandomFreeSquare(2, start - 5);
-    newBoards[start] = end;
-  }
-  return newBoards;
-};
+import { handleDiceRoll } from "../../utils/diceActions.jsx";
+import { generateRandomBoards, newPlayers } from "../../utils/boardHelpers.js";
 
 // the brain of the game --
 const GameContext = createContext();
@@ -66,58 +28,29 @@ export const GameProvider = ({ children }) => {
     setIsRulesOpen(false);
   };
 
+  const rollDice = () => {
+    handleDiceRoll({
+      gameState,
+      isMoving,
+      isRolling,
+      setIsRolling,
+      players,
+      currentTurn,
+      setMessage,
+      setDiceValue,
+      setPlayers,
+      setIsMoving,
+    });
+  };
   // Setup of players
-
   // create an playerobject and depends on how many players is choosed
   const startGame = (playerCount) => {
+    const createdPlayers = newPlayers(playerCount);
     setJumps(generateRandomBoards(5, 5));
-    // Array.from makes an new list
-    const newPlayers = Array.from({ length: playerCount }, (_, index) => ({
-      id: index + 1,
-      name: `Spiller ${index + 1}`, // create an ID for each and every player
-      position: 1, // sets the start position of the players
-      color: PLAYER_COLORS[index], // give each player a color to seperate them
-    }));
-    // save the players and resetts the game back to start
-    (setPlayers(newPlayers), setCurrentTurn(0), setDiceValue(null), setWinner(null), setIsMoving(false), setGameState("playing"), setMessage(`${newPlayers[0].name}'sin tur!`), setIsRolling);
+
+    (setPlayers(createdPlayers), setCurrentTurn(0), setDiceValue(null), setWinner(null), setIsMoving(false), setGameState("playing"), setMessage(`${createdPlayers[0].name}'sin tur!`), setIsRolling(false));
   };
 
-  const rollDice = () => {
-    if (gameState !== "playing" || isMoving) return;
-    setIsRolling(true);
-    const finalRoll = Math.floor(Math.random() * 6) + 1;
-    const activePlayer = players[currentTurn];
-    setMessage(`${activePlayer.name} triller!!!`);
-
-    const rollInterval = setInterval(() => {
-      setDiceValue(Math.floor(Math.random() * 6) + 1);
-    }, 80);
-
-    setTimeout(() => {
-      clearInterval(rollInterval);
-      setDiceValue(finalRoll);
-      setIsRolling(false);
-      setMessage(`${activePlayer.name} trillet ${finalRoll}`);
-
-      let stepsTaken = 0;
-      const moveInterval = setInterval(() => {
-        stepsTaken += 1;
-
-        setPlayers((prevPlayers) =>
-          prevPlayers.map((player, index) => {
-            if (index !== currentTurn) return player;
-            const nextPos = Math.min(player.position + 1, 100);
-            return { ...player, position: nextPos };
-          }),
-        );
-
-        if (stepsTaken >= finalRoll || activePlayer.position + stepsTaken >= 100) {
-          clearInterval(moveInterval);
-          setIsMoving(true);
-        }
-      }, 250);
-    }, 600);
-  };
   useEffect(() => {
     if (gameState !== "playing" || !isMoving) return;
 
