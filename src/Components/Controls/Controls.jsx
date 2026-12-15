@@ -11,13 +11,13 @@ const Controls = () => {
       {/*Show the players turn */}
       <div className={Styles.turnIndicator}>
         <span className={Styles.playerDot} style={{ backgroundColor: activePlayer.color }} />
-        <h2>{activePlayer.name}'s turn</h2>
+        <h2>{activePlayer.name}'s sin tur</h2>
       </div>
       <div className={Styles.diceSection}>
         <div className={Styles.diceBox}>{diceValue ? diceValue : "?"}</div>
         {gameState === "finished" ? (
           <button className={Styles.rollBtn} onClick={rollDice} disabled={isMoving} style={{ opacity: isMoving ? 0.6 : 1 }}>
-            {isMoving ? "Moving" : "Trill terningen"}
+            {isMoving ? "Bevegers seg" : "Trill terningen"}
           </button>
         ) : (
           <button className={Styles.rollBtn} onClick={rollDice} disabled={isMoving} style={{ opacity: isMoving ? 0.6 : 1 }}>
@@ -26,7 +26,7 @@ const Controls = () => {
         )}
       </div>
       {/**Status */}
-      <p className={Styles.msg}>{diceValue ? `Last roll was ${diceValue}` : "Push button to start"}</p>
+      <p className={Styles.msg}>{diceValue ? `Siste kast var ${diceValue}` : "Press Start knapp til å starte"}</p>
 
       <div className={Styles.scoreboard}>
         <h3>Players</h3>
