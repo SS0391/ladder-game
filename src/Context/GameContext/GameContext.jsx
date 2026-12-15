@@ -53,6 +53,7 @@ export const GameProvider = ({ children }) => {
   const [winner, setWinner] = useState(false); // save who wins
   const [message, setMessage] = useState(""); // msg next up
   const [jumps, setJumps] = useState({});
+  const [isRolling, setIsRolling] = useState(false);
 
   // Rules popup
 
@@ -78,23 +79,44 @@ export const GameProvider = ({ children }) => {
       color: PLAYER_COLORS[index], // give each player a color to seperate them
     }));
     // save the players and resetts the game back to start
-    (setPlayers(newPlayers), setCurrentTurn(0), setDiceValue(null), setWinner(null), setIsMoving(false), setGameState("playing"), setMessage(`${newPlayers[0].name}'sin tur!`));
+    (setPlayers(newPlayers), setCurrentTurn(0), setDiceValue(null), setWinner(null), setIsMoving(false), setGameState("playing"), setMessage(`${newPlayers[0].name}'sin tur!`), setIsRolling);
   };
 
   const rollDice = () => {
     if (gameState !== "playing" || isMoving) return;
-    setIsMoving(true);
-    const roll = Math.floor(Math.random() * 6) + 1; // add 1 to make a dice since 0 = 1 -- now it is 1=1
-    setDiceValue(roll);
-
+    setIsRolling(true);
+    const finalRoll = Math.floor(Math.random() * 6) + 1;
     const activePlayer = players[currentTurn];
-    let nextPosition = activePlayer.position + roll;
-    if (nextPosition > 100) {
-      nextPosition = 100;
-    }
-    setMessage(`${activePlayer.name} trillet ${roll}!`);
+    setMessage(`${activePlayer.name} triller!!!`);
 
-    setPlayers((prevPlayers) => prevPlayers.map((player, index) => (index === currentTurn ? { ...player, position: nextPosition } : player)));
+    const rollInterval = setInterval(() => {
+      setDiceValue(Math.floor(Math.random() * 6) + 1);
+    }, 80);
+
+    setTimeout(() => {
+      clearInterval(rollInterval);
+      setDiceValue(finalRoll);
+      setIsRolling(false);
+      setMessage(`${activePlayer.name} trillet ${finalRoll}`);
+
+      let stepsTaken = 0;
+      const moveInterval = setInterval(() => {
+        stepsTaken += 1;
+
+        setPlayers((prevPlayers) =>
+          prevPlayers.map((player, index) => {
+            if (index !== currentTurn) return player;
+            const nextPos = Math.min(player.position + 1, 100);
+            return { ...player, position: nextPos };
+          }),
+        );
+
+        if (stepsTaken >= finalRoll || activePlayer.position + stepsTaken >= 100) {
+          clearInterval(moveInterval);
+          setIsMoving(true);
+        }
+      }, 250);
+    }, 600);
   };
   useEffect(() => {
     if (gameState !== "playing" || !isMoving) return;
